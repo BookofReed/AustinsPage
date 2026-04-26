@@ -11,13 +11,13 @@
   <style>
     /* ── TOKENS ─────────────────────────────────────────── */
     :root {
-      --bg:       #0b0b0d;
-      --bg2:      #111115;
-      --fg:       #ede9e2;
-      --fg-dim:   #8a8680;
-      --accent:   oklch(62% 0.22 258);   /* deep blue */
+      --bg:       #c6cfdc;
+      --bg2:      #c6cfdc;
+      --fg:       #000000;
+      --fg-dim:   #12122b;
+      --accent:   #041c7c;   /* deep blue */
       --accent2:  oklch(62% 0.22 308);   /* violet */
-      --border:   rgba(255,255,255,0.07);
+      --border:   rgba(0, 0, 0, 0.26);
       --font-display: 'Bebas Neue', sans-serif;
       --font-body:    'Inter', sans-serif;
     }
@@ -28,7 +28,8 @@
     body {
       background: var(--bg);
       color: var(--fg);
-      font-family: var(--font-body);
+      /*font-family: var(--font-body);*/
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
       line-height: 1.6;
       overflow-x: hidden;
@@ -260,6 +261,11 @@
     .about-text p strong {
       color: var(--fg);
       font-weight: 500;
+    }
+    .about-text p strongitalic {
+      color: var(--fg);
+      font-weight: 500;
+      font-style: italic;
     }
     .about-photo {
       aspect-ratio: 3/4;
@@ -576,12 +582,17 @@
       right: 32px;
       z-index: 9999;
       background: #18181c;
-      border: 1px solid var(--border);
-      padding: 24px;
-      width: 280px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 24px 24px;
+      width: 320px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
     #tweaks-panel.open { display: block; }
+    #tweaks-panel::-webkit-scrollbar { width: 4px; }
+    #tweaks-panel::-webkit-scrollbar-track { background: transparent; }
+    #tweaks-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
     .tweaks-title {
       font-family: var(--font-display);
       font-size: 1.2rem;
@@ -594,39 +605,90 @@
     }
     .tweaks-close {
       cursor: pointer;
-      color: var(--fg-dim);
       font-size: 1rem;
       font-family: var(--font-body);
       font-weight: 300;
       background: none;
       border: none;
-      color: var(--fg-dim);
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+    }
+    .tweaks-close:hover { color: #fff; }
+    .tweaks-section-head {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }
     .tweaks-row {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .tweaks-label {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--fg-dim);
-      margin-bottom: 8px;
-      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.55);
+      flex: 1;
+      white-space: nowrap;
     }
+    .tweaks-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tweaks-color-preview {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+    .tweaks-color-input {
+      width: 80px;
+      padding: 4px 6px;
+      font-size: 0.65rem;
+      font-family: monospace;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .tweaks-color-input:focus { border-color: rgba(255,255,255,0.3); }
+    input[type="color"].tweaks-native-picker {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      cursor: pointer;
+      background: none;
+      outline: none;
+    }
+    input[type="color"].tweaks-native-picker::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"].tweaks-native-picker::-webkit-color-swatch { border: none; border-radius: 1px; }
     .tweaks-options {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
     .tweak-btn {
-      padding: 6px 12px;
-      font-size: 0.7rem;
+      padding: 5px 10px;
+      font-size: 0.65rem;
       font-weight: 500;
       letter-spacing: 0.05em;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,255,255,0.12);
       background: none;
-      color: var(--fg-dim);
+      color: rgba(255,255,255,0.4);
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -634,14 +696,9 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .tweaks-swatch {
-      width: 28px;
-      height: 28px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: border-color 0.2s;
+    .tweaks-density-row {
+      margin-top: 4px;
     }
-    .tweaks-swatch.active { border-color: var(--fg); }
   </style>
 
 <template id="__bundler_thumbnail" data-bg-color="#0b0b0d">
@@ -661,7 +718,7 @@
 
 <div class="site">
 
-  <!-- NAV -->
+  <!-- NAV 
   <nav id="nav">
     <div class="nav-logo">AR</div>
     <ul class="nav-links">
@@ -670,7 +727,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-  </nav>
+  </nav>-->
 
   <!-- HERO -->
   <section id="hero">
@@ -679,8 +736,8 @@
       <h1 class="hero-name">AUSTIN<br /><span>REED</span></h1>
       <p class="hero-tagline">Building tools and systems that turn operational complexity into measurable impact — from warehouse floors to enterprise software.</p>
       <div class="hero-cta">
-        <a href="#experience" class="btn">View Work</a>
         <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/austin-d-reed/" class="btn btn-ghost">LinkedIn</a>
       </div>
     </div>
     <div class="hero-scroll-hint">Scroll</div>
@@ -694,17 +751,17 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p class="section-eyebrow">About Me</p>
-          <h2 class="section-title">WHERE OPS<br />MEETS CODE</h2>
-          <p>I'm an <strong>Operations Manager, Data Analyst, and Software Developer</strong> with a track record of building tools and workflows that solve real business problems. Based in the San Francisco Bay Area, I work at the intersection of hardware operations and enterprise technology.</p>
-          <p>At Apple's Hardware Reuse Program (HRP), I've led initiatives spanning <strong>warehouse management systems, iPhone activation automation, SAP-to-Tableau data pipelines</strong>, and cross-functional supply chain integrations — all while serving as a subject matter expert relied on by teams across the company.</p>
-          <p>I don't just manage processes — I <strong>engineer them</strong>. Every project I take on leaves behind cleaner data, faster workflows, and tools built to last.</p>
+          <h2 class="section-title">WHERE OPS<br />MEETS TECH</h2>
+          <p>I'm an <strong>Project Manager, Data Analyst, and Software Developer</strong> with a track record of building tools and workflows that solve real business problems that scale.</p>
+          <p>At Apple's Hardware Reuse Program (HRP), I've led initiatives spanning <strong> Ai integrations, SAP systems, and Workflow automation </strong> — independently, serving as a subject matter expert relied on by teams across the company.</p>
+          <p>I don't just manage processes — I <strongitalic>engineer them</strongitalic>. Every project I take on leaves behind cleaner data, faster workflows, and tools built to last.</p>
           <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
             <a href="mailto:Austin.d.reed50@gmail.com" class="btn">Email Me</a>
             <a href="https://www.linkedin.com/in/austin-d-reed" target="_blank" class="btn btn-ghost">LinkedIn</a>
           </div>
         </div>
         <div class="about-photo reveal reveal-delay-2">
-          <img src="Headshot.jpg" alt="Austin Reed" />
+          <img src="https://raw.githubusercontent.com/BookofReed/Websites/main/Headshot.jpg" alt="Austin Reed" />
         </div>
       </div>
     </div>
@@ -722,26 +779,12 @@
             <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <div class="skill-name">Operations Management</div>
-          <div class="skill-desc">End-to-end supply chain, order fulfillment, inventory control, and distribution process design. Scaled HRP operations from Santa Clara to Elk Grove.</div>
+          <div class="skill-desc">End-to-end supply chain, order fulfillment, inventory control, and distribution process design. Scaled HRP operations 1,000x over 5 years.</div>
           <div class="skill-tags">
             <span class="tag">Supply Chain</span>
             <span class="tag">Logistics</span>
-            <span class="tag">Inventory</span>
-            <span class="tag">WMS</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal reveal-delay-1">
-          <div class="skill-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </div>
-          <div class="skill-name">Data Analytics</div>
-          <div class="skill-desc">SAP data architecture, Tableau dashboards, and automated reporting pipelines. Built integrations that transformed manual decisioning into real-time business intelligence.</div>
-          <div class="skill-tags">
-            <span class="tag">Tableau</span>
             <span class="tag">SAP</span>
-            <span class="tag">Enfold</span>
-            <span class="tag">SQL</span>
+            <span class="tag">Operations</span>
           </div>
         </div>
 
@@ -750,12 +793,12 @@
             <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
           <div class="skill-name">Software Development</div>
-          <div class="skill-desc">Custom tooling in FileMaker, Python automation scripts, and workflow integrations. Delivered production tools that reduced activation SLA from 1 week to 1 minute.</div>
+          <div class="skill-desc">Custom tooling in Python, SQL, LUA, AI/LLM/MCP integrations. Delivered production tools that reduced worklaods, optimized production, and gave leadership inisghts backed by real time data.</div>
           <div class="skill-tags">
-            <span class="tag">FileMaker</span>
-            <span class="tag">Python</span>
-            <span class="tag">Automation</span>
-            <span class="tag">Scripting</span>
+            <span class="tag">AI/LLM/ML</span>
+            <span class="tag">IT</span>
+            <span class="tag">SAP</span>
+            <span class="tag">Snowflake</span>
           </div>
         </div>
 
@@ -767,22 +810,22 @@
           <div class="skill-desc">Cross-functional stakeholder coordination, timeline management, and delivery across IS&T, Product Ops, Human Engineering, and BPR teams simultaneously.</div>
           <div class="skill-tags">
             <span class="tag">Cross-functional</span>
-            <span class="tag">Clarity</span>
-            <span class="tag">Roadmaps</span>
+            <span class="tag">Leadership</span>
+            <span class="tag">Budget</span>
+            <span class="tag">Agile Six Sigma</span>
           </div>
         </div>
 
-        <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card reveal reveal-delay-1">
           <div class="skill-icon">
-            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
           </div>
-          <div class="skill-name">Hardware &amp; Test Engineering</div>
-          <div class="skill-desc">iPhone and Mac test station management, repair line operations, device activation flows, and sequential test strategy development for Mac Studio, Mac Mini, and iPhone lines.</div>
+          <div class="skill-name">Data Analytics</div>
+          <div class="skill-desc">SAP data architecture, Tableau dashboards, and automated reporting dashboards. Built integrations that transformed manual decisioning into real-time business intelligence.</div>
           <div class="skill-tags">
-            <span class="tag">iOS</span>
-            <span class="tag">macOS</span>
-            <span class="tag">T&amp;R</span>
-            <span class="tag">FATP</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">SAP-Snowflake-AWS</span>
+            <span class="tag">SQL</span>
           </div>
         </div>
 
@@ -800,11 +843,27 @@
           </div>
         </div>
 
+                <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="skill-name">Hardware &amp; Test Engineering</div>
+          <div class="skill-desc">iPhone and Mac test station management, repair line operations, device activation flows, and sequential test strategy development for Mac Studio, Mac Mini, and iPhone remanufacturing lines.</div>
+          <div class="skill-tags">
+            <span class="tag">iOS</span>
+            <span class="tag">macOS</span>
+            <span class="tag">T&amp;R</span>
+            <span class="tag">QA</span>
+          </div>
+        </div>
+
+
       </div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
+  <!---
   <section id="experience">
     <div class="container">
       <p class="section-eyebrow reveal">Track Record</p>
@@ -860,7 +919,7 @@
       </div>
     </div>
   </section>
-
+-->
   <!-- TESTIMONIALS -->
   <section id="testimonials">
     <div class="container">
@@ -901,7 +960,7 @@
       <h2 class="contact-title reveal">LET'S<br /><span>CONNECT</span></h2>
       <p class="contact-subtitle reveal">Open to new opportunities in operations, analytics, and engineering leadership.</p>
       <div class="contact-links reveal">
-        <a href="mailto:Austin.d.reed50@gmail.com" class="btn">Austin.d.reed50@gmail.com</a>
+        <a href="mailto:Austin.d.reed50@://gmail.com Hi I saw your website" class="btn">Austin.d.reed50 at gmail.com</a>
         <a href="https://www.linkedin.com/in/austin-d-reed" target="_blank" class="btn btn-ghost">LinkedIn Profile</a>
       </div>
     </div>
@@ -919,46 +978,13 @@
 
 </div><!-- /.site -->
 
-<!-- TWEAKS PANEL -->
-<div id="tweaks-panel">
-  <div class="tweaks-title">
-    Tweaks
-    <button class="tweaks-close" id="tweaks-close">✕</button>
-  </div>
-  <div class="tweaks-row">
-    <span class="tweaks-label">Accent Color</span>
-    <div class="tweaks-options">
-      <div class="tweaks-swatch active" data-accent="oklch(62% 0.22 258)" style="background:oklch(62% 0.22 258);" title="Deep Blue"></div>
-      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 194)" style="background:oklch(74% 0.19 194);" title="Cyan"></div>
-      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 44)" style="background:oklch(74% 0.19 44);" title="Amber"></div>
-      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 310)" style="background:oklch(74% 0.19 310);" title="Purple"></div>
-    </div>
-  </div>
-  <div class="tweaks-row">
-    <span class="tweaks-label">Background</span>
-    <div class="tweaks-options">
-      <button class="tweak-btn active" data-bg="#0b0b0d" data-bg2="#111115">Dark</button>
-      <button class="tweak-btn" data-bg="#0d0a08" data-bg2="#141008">Warm Dark</button>
-      <button class="tweak-btn" data-bg="#08080f" data-bg2="#10101a">Deep Navy</button>
-    </div>
-  </div>
-  <div class="tweaks-row">
-    <span class="tweaks-label">Particle Density</span>
-    <div class="tweaks-options">
-      <button class="tweak-btn" data-density="50">Sparse</button>
-      <button class="tweak-btn active" data-density="100">Default</button>
-      <button class="tweak-btn" data-density="180">Dense</button>
-    </div>
-  </div>
-</div>
-
 <script>
 /* ── PARTICLE FIELD ─────────────────────────────── */
 (function() {
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas.getContext('2d');
   let W, H, particles, mouse = {x: -9999, y: -9999};
-  let particleCount = 100;
+  let particleCount = 600;
 
   function resize() {
     W = canvas.width  = window.innerWidth;
@@ -978,8 +1004,8 @@
       particles.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
         r:  Math.random() * 1.5 + 0.5,
         o:  Math.random() * 0.5 + 0.15
       });
@@ -989,7 +1015,7 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    const [r, g, b] = [80, 120, 255];
+    const [r, g, b] = window._particleRGB || [80, 120, 255];
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -1019,7 +1045,7 @@
 
       // Draw particle
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r * 2, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${r},${g},${b},${p.o})`;
       ctx.fill();
 
@@ -1035,7 +1061,7 @@
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
           ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`;
-          ctx.lineWidth = 0.5;
+          ctx.lineWidth = 0.6;
           ctx.stroke();
         }
       }
@@ -1074,12 +1100,8 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 /* ── TWEAKS ──────────────────────────────────────── */
 window.addEventListener('message', e => {
-  if (e.data.type === '__activate_edit_mode') {
-    document.getElementById('tweaks-panel').classList.add('open');
-  }
-  if (e.data.type === '__deactivate_edit_mode') {
-    document.getElementById('tweaks-panel').classList.remove('open');
-  }
+  if (e.data.type === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('open');
+  if (e.data.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('open');
 });
 window.parent.postMessage({type: '__edit_mode_available'}, '*');
 
@@ -1088,26 +1110,60 @@ document.getElementById('tweaks-close').addEventListener('click', () => {
   window.parent.postMessage({type: '__edit_mode_dismissed'}, '*');
 });
 
-// Accent swatches
-document.querySelectorAll('.tweaks-swatch').forEach(s => {
-  s.addEventListener('click', () => {
-    document.querySelectorAll('.tweaks-swatch').forEach(x => x.classList.remove('active'));
-    s.classList.add('active');
-    document.documentElement.style.setProperty('--accent', s.dataset.accent);
-  });
-});
+// Helper: set a CSS var and sync the picker + text inputs
+function setCSSVar(varName, value, pickerId, textId) {
+  document.documentElement.style.setProperty(varName, value);
+  const pick = document.getElementById(pickerId);
+  const text = document.getElementById(textId);
+  if (text) text.value = value;
+  // Only sync native picker if it's a plain hex
+  if (pick && /^#[0-9a-fA-F]{6}$/.test(value)) pick.value = value;
+}
 
-// BG options
-document.querySelectorAll('[data-bg]').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('[data-bg]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    document.documentElement.style.setProperty('--bg', b.dataset.bg);
-    document.documentElement.style.setProperty('--bg2', b.dataset.bg2);
-  });
-});
+// Wire up each color row: native picker + text input
+function wireColor(varName, pickerId, textId) {
+  const pick = document.getElementById(pickerId);
+  const text = document.getElementById(textId);
+  if (pick) {
+    pick.addEventListener('input', () => {
+      setCSSVar(varName, pick.value, pickerId, textId);
+      // Update particle color live if accent changed
+      if (varName === '--accent') syncParticleColor(pick.value);
+    });
+  }
+  if (text) {
+    text.addEventListener('change', () => {
+      const v = text.value.trim();
+      document.documentElement.style.setProperty(varName, v);
+      if (/^#[0-9a-fA-F]{6}$/.test(v) && pick) pick.value = v;
+      if (varName === '--accent') syncParticleColor(v);
+    });
+  }
+}
 
-// Density options
+wireColor('--accent', 'pick-accent', 'text-accent');
+wireColor('--bg',     'pick-bg',     'text-bg');
+wireColor('--bg2',    'pick-bg2',    'text-bg2');
+wireColor('--fg',     'pick-fg',     'text-fg');
+wireColor('--fg-dim', 'pick-fg-dim', 'text-fg-dim');
+wireColor('--border', 'pick-border', 'text-border');
+
+// Sync particle RGB from a hex color
+function hexToRgb(hex) {
+  hex = hex.replace('#','');
+  if (hex.length === 3) hex = hex.split('').map(c=>c+c).join('');
+  const n = parseInt(hex,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function syncParticleColor(val) {
+  if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+    window._particleRGB = hexToRgb(val);
+  }
+}
+// Init particle RGB from current accent
+syncParticleColor('#4b72ff');
+
+// Density buttons
 document.querySelectorAll('[data-density]').forEach(b => {
   b.addEventListener('click', () => {
     document.querySelectorAll('[data-density]').forEach(x => x.classList.remove('active'));
@@ -1115,6 +1171,7 @@ document.querySelectorAll('[data-density]').forEach(b => {
     window._setParticleCount(parseInt(b.dataset.density));
   });
 });
+
 </script>
 </body>
 </html>
