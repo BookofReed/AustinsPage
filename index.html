@@ -1,882 +1,1120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Austin Reed</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --cream: #c7c7c6;
-            --ink: #1A1512;
-            --red: #0f188f;
-            --mid: #6b6560;
-            --light: #b8b8b7;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--ink);
-            overflow-x: hidden;
-        }
-
-        /* ── NAV ── */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-bg {
-            position: absolute;
-            inset: 0;
-            background: var(--cream);
-            opacity: 0;
-            border-bottom: 1px solid transparent;
-            transition: opacity 0.4s, border-color 0.4s;
-        }
-
-        nav.scrolled .nav-bg { opacity: 0.96; border-color: var(--light); }
-
-        .nav-logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.6rem;
-            letter-spacing: 0.12em;
-            color: var(--ink);
-            text-decoration: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-links a {
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink);
-            text-decoration: none;
-            opacity: 0.5;
-            transition: opacity 0.2s;
-        }
-
-        .nav-links a:hover { opacity: 1; }
-
-        /* ── HERO ── */
-        .hero {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            padding: 8rem 3rem 4rem;
-            gap: 5rem;
-        }
-
-        .hero-eyebrow {
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 1.25rem;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.2s forwards;
-        }
-
-        .hero-name {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(7rem, 13vw, 12rem);
-            line-height: 0.88;
-            letter-spacing: 0.02em;
-            color: var(--ink);
-            opacity: 0;
-            animation: fadeUp 0.9s 0.35s forwards;
-        }
-
-        .hero-name .last {
-            display: block;
-            padding-left: 0.55em;
-            color: transparent;
-            -webkit-text-stroke: 2px var(--ink);
-        }
-
-        .hero-rule {
-            width: 50px;
-            height: 2px;
-            background: var(--red);
-            margin: 2.5rem 0;
-            opacity: 0;
-            animation: expandW 0.8s 0.6s forwards;
-        }
-
-        .hero-sub {
-            font-size: 1rem;
-            font-weight: 300;
-            color: var(--mid);
-            line-height: 1.8;
-            max-width: 360px;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.75s forwards;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes expandW {
-            from { opacity: 0; width: 0; }
-            to   { opacity: 1; width: 50px; }
-        }
-
-        .hero-image-wrap {
-            position: relative;
-            height: 78vh;
-            overflow: hidden;
-            opacity: 0;
-            animation: fadeUp 1s 0.5s forwards;
-        }
-
-        .hero-image-wrap img {
-            width: 100%;
-            height: 130%;
-            object-fit: cover;
-            object-position: center 30%;
-            will-change: transform;
-        }
-
-        .hero-image-caption {
-            position: absolute;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            font-size: 0.65rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.55);
-            writing-mode: vertical-rl;
-        }
-
-        .hero-scroll-cue {
-            position: absolute;
-            bottom: 3rem;
-            left: 0;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            opacity: 0;
-            animation: fadeUp 0.8s 1.1s forwards;
-        }
-
-        .scroll-line { width: 40px; height: 1px; background: var(--mid); }
-        .scroll-text { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
-
-        /* ── ABOUT ── */
-        .about {
-            padding: 10rem 3rem;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 7rem;
-            align-items: start;
-        }
-
-        .about-index {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1rem;
-            letter-spacing: 0.15em;
-            color: var(--mid);
-            opacity: 0.5;
-            padding-top: 0.3rem;
-        }
-
-        .about-pull {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-            line-height: 1.1;
-            letter-spacing: 0.025em;
-            color: var(--ink);
-            margin-bottom: 2.5rem;
-        }
-
-        .about-pull em { font-style: normal; color: var(--red); }
-
-        .about-body {
-            font-size: 1.05rem;
-            font-weight: 300;
-            color: var(--mid);
-            line-height: 1.9;
-            max-width: 580px;
-        }
-
-        /* ── CAREER ── */
-        .career {
-            background: var(--ink);
-            color: var(--cream);
-            padding: 8rem 3rem 6rem;
-        }
-
-        .section-label {
-            font-size: 0.68rem;
-            font-weight: 500;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .career-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(4rem, 9vw, 7rem);
-            line-height: 0.95;
-            letter-spacing: 0.03em;
-            color: var(--cream);
-            margin-bottom: 5rem;
-        }
-
-        .career-company-row {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            margin-bottom: 3rem;
-            overflow: hidden;
-        }
-
-        .career-company-name {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(5rem, 10vw, 9rem);
-            letter-spacing: 0.04em;
-            color: var(--cream);
-            opacity: 0.06;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        .career-role { border-left: 2px solid var(--red); padding-left: 2rem; }
-
-        .career-role-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.2rem;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.3rem;
-        }
-
-        .career-role-sub {
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--red);
-        }
-
-        .career-description {
-            font-size: 1.05rem;
-            font-weight: 300;
-            line-height: 1.9;
-            color: rgba(199,199,198,0.55);
-            max-width: 680px;
-            margin-bottom: 4.5rem;
-        }
-
-        /* ── TIMELINE ── */
-        .timeline {
-            position: relative;
-            padding-left: 3rem;
-            margin-bottom: 5rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 1.2rem;
-            bottom: 1.2rem;
-            width: 1px;
-            background: rgba(255,255,255,0.1);
-        }
-
-        .timeline-entry {
-            position: relative;
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            transform: translateX(-28px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .timeline-entry:nth-child(2) { transition-delay: 0.18s; }
-        .timeline-entry:nth-child(3) { transition-delay: 0.36s; }
-
-        .timeline-entry.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .timeline-entry:last-child { margin-bottom: 0; }
-
-        .timeline-dot {
-            position: absolute;
-            left: -3.38rem;
-            top: 2.6rem;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: var(--red);
-            border: 2px solid var(--ink);
-            box-shadow: 0 0 0 3px rgba(255,255,255,0.07);
-            transition: transform 0.3s, box-shadow 0.3s;
-            z-index: 1;
-        }
-
-        .timeline-entry:hover .timeline-dot {
-            transform: scale(1.5);
-            box-shadow: 0 0 0 5px rgba(255,255,255,0.12);
-        }
-
-        .timeline-card {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.07);
-            padding: 2.25rem 2.5rem;
-            transition: background 0.3s, border-color 0.3s, transform 0.35s cubic-bezier(0.22,1,0.36,1);
-            cursor: default;
-        }
-
-        .timeline-entry:hover .timeline-card {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.15);
-            transform: translateX(8px);
-        }
-
-        .timeline-year {
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.7rem;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.6rem;
-            color: var(--cream);
-        }
-
-        .timeline-body {
-            font-size: 0.88rem;
-            font-weight: 300;
-            line-height: 1.75;
-            color: rgba(199,199,198,0.45);
-        }
-
-        /* ── RESPONSIBILITIES ── */
-        .responsibilities {
-            border-top: 1px solid rgba(255,255,255,0.08);
-            padding-top: 3.5rem;
-            margin-top: 0;
-        }
-
-        .responsibilities + .responsibilities { border-top: none; padding-top: 2.5rem; }
-
-        .resp-title {
-            font-size: 0.68rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 1.75rem;
-            display: block;
-        }
-
-        .resp-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem 5rem;
-        }
-
-        .resp-list li {
-            font-size: 0.92rem;
-            font-weight: 300;
-            line-height: 1.65;
-            color: rgba(199,199,198,0.45);
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .resp-list li::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: var(--red);
-        }
-
-        /* ── SKILLS ── */
-        .skills-section {
-            background: var(--cream);
-            padding: 8rem 3rem;
-            border-top: 1px solid rgba(0,0,0,0.07);
-        }
-
-        .skills-inner { max-width: 1200px; margin: 0 auto; }
-
-        .skills-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-bottom: 4rem;
-            gap: 2rem;
-        }
-
-        .skills-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3.5rem, 7vw, 5.5rem);
-            line-height: 0.95;
-            letter-spacing: 0.03em;
-            color: var(--ink);
-            text-align: right;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: rgba(0,0,0,0.1);
-        }
-
-        .skill-card {
-            background: var(--cream);
-            padding: 2.75rem 2.5rem;
-            transition: background 0.3s, transform 0.35s cubic-bezier(0.22,1,0.36,1);
-            opacity: 0;
-            transform: translateY(28px);
-            transition: background 0.3s, transform 0.7s ease, opacity 0.7s ease;
-        }
-
-        .skill-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .skill-card:hover { background: var(--light); }
-
-        .skill-card-num {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 0.22em;
-            color: var(--red);
-            margin-bottom: 1rem;
-        }
-
-        .skill-card-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.6rem;
-            letter-spacing: 0.04em;
-            color: var(--ink);
-            margin-bottom: 0.9rem;
-            line-height: 1.1;
-        }
-
-        .skill-card-body {
-            font-size: 0.88rem;
-            font-weight: 300;
-            line-height: 1.8;
-            color: var(--mid);
-        }
-
-        /* ── FOOTER ── */
-        footer {
-            background: var(--ink);
-            padding: 4rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .footer-name {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            letter-spacing: 0.12em;
-            color: var(--cream);
-        }
-
-        .footer-links { display: flex; gap: 2rem; list-style: none; }
-
-        .footer-links a {
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(199,199,198,0.35);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: var(--red); }
-
-        .footer-copy { font-size: 0.68rem; color: rgba(199,199,198,0.18); letter-spacing: 0.08em; }
-
-        /* ── REVEAL ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(36px);
-            transition: opacity 0.9s ease, transform 0.9s ease;
-        }
-
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-36px);
-            transition: opacity 0.9s ease, transform 0.9s ease;
-        }
-
-        .reveal-left.visible { opacity: 1; transform: translateX(0); }
-
-        /* ── TWEAKS ── */
-        #tweaks-panel {
-            display: none;
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--ink);
-            color: var(--cream);
-            padding: 1.5rem;
-            z-index: 9999;
-            min-width: 230px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-        }
-
-        #tweaks-panel.open { display: block; }
-
-        .tweaks-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.1rem;
-            letter-spacing: 0.12em;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding-bottom: 0.75rem;
-        }
-
-        .tweak-row { margin-bottom: 1rem; }
-
-        .tweak-label {
-            font-size: 0.62rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: rgba(199,199,198,0.45);
-            margin-bottom: 0.4rem;
-            display: block;
-        }
-
-        .tweak-row input[type="color"] {
-            width: 100%; height: 30px;
-            border: none; background: none; cursor: pointer; padding: 0;
-        }
-
-        .tweak-check { display: flex; align-items: center; gap: 0.6rem; }
-        .tweak-check input { cursor: pointer; accent-color: var(--red); }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; padding: 9rem 1.75rem 4rem; gap: 3rem; }
-            .hero-image-wrap { height: 55vw; }
-            .hero-scroll-cue { display: none; }
-            .about { grid-template-columns: 1fr; padding: 5rem 1.75rem; gap: 3rem; }
-            .about-index { display: none; }
-            .career { padding: 5rem 1.75rem; }
-            .career-company-row { gap: 1.5rem; }
-            .timeline { padding-left: 2rem; }
-            .timeline-dot { left: -2.38rem; }
-            .resp-list { grid-template-columns: 1fr; }
-            .skills-section { padding: 5rem 1.75rem; }
-            .skills-header { flex-direction: column; align-items: flex-start; }
-            .skills-title { text-align: left; }
-            .skills-grid { grid-template-columns: 1fr; }
-            nav { padding: 1.2rem 1.75rem; }
-            .nav-links { gap: 1.5rem; }
-            footer { flex-direction: column; gap: 1.75rem; text-align: center; padding: 3rem 1.75rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Reed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:       #0b0b0d;
+      --bg2:      #111115;
+      --fg:       #ede9e2;
+      --fg-dim:   #8a8680;
+      --accent:   oklch(62% 0.22 258);   /* deep blue */
+      --accent2:  oklch(62% 0.22 308);   /* violet */
+      --border:   rgba(255,255,255,0.07);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── PARTICLE CANVAS ─────────────────────────────────── */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── LAYOUT ──────────────────────────────────────────── */
+    .site { position: relative; z-index: 1; }
+
+    section {
+      position: relative;
+      padding: 120px 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(11,11,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 80px;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 14vw, 200px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-tagline {
+      margin-top: 32px;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-weight: 300;
+      color: var(--fg-dim);
+      max-width: 520px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.0s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); }
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--fg-dim);
+    }
+    .btn-ghost:hover { background: var(--border); color: var(--fg); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      right: 40px;
+      writing-mode: vertical-rl;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeIn 1s 1.6s forwards;
+    }
+    .hero-scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 60px;
+      background: var(--accent);
+      animation: growLine 1.5s 2s forwards;
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+    @keyframes growLine { to { transform: scaleY(1); } }
+
+    /* ── DIVIDER LINE ────────────────────────────────────── */
+    .section-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 24px;
+    }
+    .section-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    /* ── STATS BAR ───────────────────────────────────────── */
+    #stats {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 24px 40px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 64px);
+      line-height: 1;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      margin-top: 8px;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────── */
+    #about {
+      background: var(--bg2);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--fg-dim);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-text p strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
+    .about-photo {
+      aspect-ratio: 3/4;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    /* Corner decoration */
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 16px; right: 16px; bottom: 16px;
+      border: 1px solid var(--accent);
+      opacity: 0.15;
+      z-index: 1;
+    }
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; right: -2px;
+      width: 60px; height: 60px;
+      background: var(--accent);
+      z-index: 2;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ── SKILLS ──────────────────────────────────────────── */
+    #skills {
+      overflow: hidden;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .skill-card {
+      background: var(--bg2);
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-4px); }
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      display: block;
+      width: 48px;
+      height: 48px;
+    }
+    .skill-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.5;
+    }
+    .skill-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--fg-dim);
+      line-height: 1.7;
+    }
+    .skill-tags {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+    }
+
+    /* ── EXPERIENCE ──────────────────────────────────────── */
+    #experience {
+      background: var(--bg2);
+    }
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 80px;
+      margin-top: 60px;
+    }
+    .exp-sidebar {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+    }
+    .exp-company {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--fg);
+    }
+    .exp-company span { color: var(--accent); }
+    .exp-role {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+    .exp-period {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .exp-achievements {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .achievement {
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .achievement:hover { border-color: var(--accent); }
+    .achievement-year {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .achievement-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .achievement-desc {
+      font-size: 0.9rem;
+      color: var(--fg-dim);
+      line-height: 1.75;
+    }
+    .achievement-metric {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 14px;
+      background: rgba(0,200,170,0.08);
+      border: 1px solid rgba(0,200,170,0.2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* ── TESTIMONIALS ────────────────────────────────────── */
+    #testimonials { overflow: hidden; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .testimonial-card {
+      padding: 36px 32px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: Georgia, serif;
+      font-size: 6rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.15;
+      position: absolute;
+      top: 12px;
+      left: 24px;
+    }
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--fg-dim);
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-source {
+      margin-top: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────── */
+    #contact {
+      background: var(--bg2);
+      text-align: center;
+    }
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(60px, 9vw, 120px);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      margin-bottom: 32px;
+    }
+    .contact-title span { color: var(--accent); }
+    .contact-subtitle {
+      font-size: 1rem;
+      color: var(--fg-dim);
+      max-width: 420px;
+      margin: 0 auto 48px;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      padding: 32px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--fg-dim);
+      letter-spacing: 0.05em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── TWEAKS PANEL ────────────────────────────────────── */
+    #tweaks-panel {
+      display: none;
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 9999;
+      background: #18181c;
+      border: 1px solid var(--border);
+      padding: 24px;
+      width: 280px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    #tweaks-panel.open { display: block; }
+    .tweaks-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tweaks-close {
+      cursor: pointer;
+      color: var(--fg-dim);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      background: none;
+      border: none;
+      color: var(--fg-dim);
+    }
+    .tweaks-row {
+      margin-bottom: 16px;
+    }
+    .tweaks-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .tweaks-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tweak-btn {
+      padding: 6px 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--fg-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tweak-btn.active, .tweak-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tweaks-swatch {
+      width: 28px;
+      height: 28px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .tweaks-swatch.active { border-color: var(--fg); }
+  </style>
+
+<template id="__bundler_thumbnail" data-bg-color="#0b0b0d">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0b0b0d"/>
+    <text x="100" y="420" font-family="sans-serif" font-size="220" font-weight="900" fill="#3060ff" opacity="0.9" letter-spacing="-8">AR</text>
+    <line x1="100" y1="460" x2="500" y2="460" stroke="#3060ff" stroke-width="3" opacity="0.5"/>
+    <rect x="100" y="490" width="280" height="8" rx="4" fill="#3060ff" opacity="0.2"/>
+    <rect x="100" y="510" width="180" height="8" rx="4" fill="#3060ff" opacity="0.15"/>
+  </svg>
+</template>
 </head>
 <body>
 
-    <!-- NAV -->
-    <nav id="main-nav">
-        <div class="nav-bg"></div>
-        <a href="#home" class="nav-logo">AR</a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#career">Career</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<!-- Particle background -->
+<canvas id="particle-canvas"></canvas>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-text" style="position:relative">
-            <div class="hero-eyebrow">Software Engineer &nbsp;·&nbsp; Operations Leader</div>
-            <h1 class="hero-name">
-                AUSTIN<span class="last">REED</span>
-            </h1>
-            <div class="hero-rule"></div>
-            <p class="hero-sub">Cupertino, California — Engineering software systems and leading operations at Apple. Built from the ground up, without shortcuts.</p>
-        </div>
-        <div class="hero-image-wrap">
-            <img src="https://raw.githubusercontent.com/BookofReed/Websites/main/Headshot.jpg" alt="Austin Reed" id="parallax-img">
-            <span class="hero-image-caption">Apple &nbsp;·&nbsp; Cupertino</span>
-        </div>
-    </section>
+<div class="site">
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-        <div class="about-index reveal-left">01</div>
-        <div>
-            <h2 class="about-pull reveal">
-                The work speaks<br>
-                for <em>itself.</em>
-            </h2>
-            <p class="about-body reveal" style="transition-delay:0.15s">
-                Austin Reed is a Software Engineer and Operations Leader who built a career at Apple headquarters through sheer output. Starting as an independent contractor with no formal degree and no industry experience, he earned a full-time role and climbed to Senior Engineer — by solving real problems at real scale.
-            </p>
-        </div>
-    </section>
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">AR</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <!-- CAREER -->
-    <section class="career" id="career">
-        <span class="section-label reveal">Experience</span>
-        <h2 class="career-title reveal">Career</h2>
-
-        <div class="career-company-row">
-            <div class="career-company-name reveal-left">Apple</div>
-            <div class="career-role reveal">
-                <div class="career-role-title">Hardware Reuse Program</div>
-                <div class="career-role-sub">Cupertino, California</div>
-            </div>
-        </div>
-
-        <p class="career-description reveal">
-            Led the engineering and operational buildout of Apple's internal Hardware Reuse Program — a cross-functional initiative spanning diagnostic software, supply chain, logistics, and warehouse operations. Responsible for scaling the program's infrastructure from the ground up to support growing enterprise demand.
-        </p>
-
-        <!-- TIMELINE -->
-        <div class="timeline">
-            <div class="timeline-entry">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="timeline-year">Start</div>
-                    <div class="timeline-title">Independent Contractor</div>
-                    <p class="timeline-body">Embedded from day one — delivered on complex hardware and software problems before earning a seat at the table.</p>
-                </div>
-            </div>
-            <div class="timeline-entry">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="timeline-year">Promoted</div>
-                    <div class="timeline-title">Full-Time Engineer</div>
-                    <p class="timeline-body">Converted to full-time through demonstrated ownership of program-critical systems and cross-team trust.</p>
-                </div>
-            </div>
-            <div class="timeline-entry">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="timeline-year">Final Role</div>
-                    <div class="timeline-title">Senior Engineer</div>
-                    <p class="timeline-body">Promoted to Senior Engineer — leading technical direction and operations strategy across the program, without a formal degree.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="responsibilities reveal">
-            <span class="resp-title">Software Engineering</span>
-            <ul class="resp-list">
-                <li>Designed and built internal diagnostic software for hardware evaluation at scale</li>
-                <li>Architected lifecycle management tooling for device tracking and disposition</li>
-                <li>Engineered automated evaluation pipelines to reduce manual triage time</li>
-                <li>Built internal program infrastructure supporting growing enterprise demand</li>
-                <li>Owned software design from concept through deployment and iteration</li>
-                <li>Integrated tooling across engineering, logistics, and warehouse systems</li>
-            </ul>
-        </div>
-
-        <div class="responsibilities reveal" style="margin-top:3rem; transition-delay:0.15s">
-            <span class="resp-title">Operations Leadership</span>
-            <ul class="resp-list">
-                <li>Led cross-functional teams spanning engineering, logistics, and warehouse operations</li>
-                <li>Managed end-to-end supply chain for hardware sourcing and distribution</li>
-                <li>Scaled warehouse operations infrastructure to meet program growth</li>
-                <li>Established processes for material sourcing, intake, and dispositioning</li>
-                <li>Coordinated program milestones across multiple internal Apple teams</li>
-                <li>Drove operational improvements that reduced overhead and increased throughput</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="skills-section" id="skills">
-        <div class="skills-inner">
-            <div class="skills-header">
-                <span class="section-label reveal">Capabilities</span>
-                <h2 class="skills-title reveal">Skills &amp;<br>Expertise</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card" style="transition-delay:0s">
-                    <div class="skill-card-num">SE</div>
-                    <h3 class="skill-card-title">Diagnostic Software</h3>
-                    <p class="skill-card-body">Built internal tools for hardware evaluation and triage — automating assessments that previously required manual intervention at every step.</p>
-                </div>
-                <div class="skill-card" style="transition-delay:0.1s">
-                    <div class="skill-card-num">SE</div>
-                    <h3 class="skill-card-title">Lifecycle Systems</h3>
-                    <p class="skill-card-body">Designed end-to-end device tracking and disposition tooling — from intake through refurbishment, redeployment, or responsible recycling.</p>
-                </div>
-                <div class="skill-card" style="transition-delay:0.2s">
-                    <div class="skill-card-num">SE</div>
-                    <h3 class="skill-card-title">Program Infrastructure</h3>
-                    <p class="skill-card-body">Architected scalable internal systems that connected engineering output to logistics and warehouse workflows across teams.</p>
-                </div>
-                <div class="skill-card" style="transition-delay:0.07s">
-                    <div class="skill-card-num">OPS</div>
-                    <h3 class="skill-card-title">Supply Chain</h3>
-                    <p class="skill-card-body">Managed material sourcing, intake logistics, and distribution — coordinating vendor relationships and internal stakeholders simultaneously.</p>
-                </div>
-                <div class="skill-card" style="transition-delay:0.17s">
-                    <div class="skill-card-num">OPS</div>
-                    <h3 class="skill-card-title">Warehouse Operations</h3>
-                    <p class="skill-card-body">Built and scaled warehouse processes for a high-volume refurbishment program — balancing throughput, accuracy, and operational cost.</p>
-                </div>
-                <div class="skill-card" style="transition-delay:0.27s">
-                    <div class="skill-card-num">OPS</div>
-                    <h3 class="skill-card-title">Cross-functional Leadership</h3>
-                    <p class="skill-card-body">Led teams across engineering, logistics, and operations disciplines — translating technical priorities into executable programs without losing either perspective.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact">
-        <div class="footer-name">Austin Reed</div>
-        <ul class="footer-links">
-            <li><a href="https://www.austinspage.com/#about">About</a></li>
-            <li><a href="https://www.austinspage.com/career">Career</a></li>
-            <li><a href="https://www.austinspage.com/projects">Projects</a></li>
-        </ul>
-        <div class="footer-copy">&copy; 2026</div>
-    </footer>
-
-    <!-- TWEAKS -->
-    <div id="tweaks-panel">
-        <div class="tweaks-title">Tweaks</div>
-        <div class="tweak-row">
-            <label class="tweak-label" for="tw-accent">Accent Color</label>
-            <input type="color" id="tw-accent" value="#0f188f">
-        </div>
-        <div class="tweak-row">
-            <label class="tweak-label" for="tw-bg">Background</label>
-            <input type="color" id="tw-bg" value="#c7c7c6">
-        </div>
-        <div class="tweak-row">
-            <div class="tweak-check">
-                <input type="checkbox" id="tw-outline" checked>
-                <label class="tweak-label" for="tw-outline" style="margin:0">Outline hero name</label>
-            </div>
-        </div>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Operations · Analytics · Engineering</p>
+      <h1 class="hero-name">AUSTIN<br /><span>REED</span></h1>
+      <p class="hero-tagline">Building tools and systems that turn operational complexity into measurable impact — from warehouse floors to enterprise software.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn">View Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
     </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </section>
 
-    <script>
-        const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-          "accent": "#0f188f",
-          "bgColor": "#c7c7c6",
-          "outlineName": true
-        }/*EDITMODE-END*/;
 
-        const root = document.documentElement;
 
-        function applyTweaks(t) {
-            root.style.setProperty('--red', t.accent);
-            root.style.setProperty('--cream', t.bgColor);
-            document.getElementById('tw-accent').value = t.accent;
-            document.getElementById('tw-bg').value = t.bgColor;
-            document.getElementById('tw-outline').checked = t.outlineName;
-            const last = document.querySelector('.hero-name .last');
-            if (last) {
-                last.style.color = t.outlineName ? 'transparent' : 'var(--ink)';
-                last.style.webkitTextStroke = t.outlineName ? '2px var(--ink)' : 'none';
-            }
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-eyebrow">About Me</p>
+          <h2 class="section-title">WHERE OPS<br />MEETS CODE</h2>
+          <p>I'm an <strong>Operations Manager, Data Analyst, and Software Developer</strong> with a track record of building tools and workflows that solve real business problems. Based in the San Francisco Bay Area, I work at the intersection of hardware operations and enterprise technology.</p>
+          <p>At Apple's Hardware Reuse Program (HRP), I've led initiatives spanning <strong>warehouse management systems, iPhone activation automation, SAP-to-Tableau data pipelines</strong>, and cross-functional supply chain integrations — all while serving as a subject matter expert relied on by teams across the company.</p>
+          <p>I don't just manage processes — I <strong>engineer them</strong>. Every project I take on leaves behind cleaner data, faster workflows, and tools built to last.</p>
+          <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="mailto:Austin.d.reed50@gmail.com" class="btn">Email Me</a>
+            <a href="https://www.linkedin.com/in/austin-d-reed" target="_blank" class="btn btn-ghost">LinkedIn</a>
+          </div>
+        </div>
+        <div class="about-photo reveal reveal-delay-2">
+          <img src="Headshot.jpg" alt="Austin Reed" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-eyebrow reveal">Core Competencies</p>
+      <h2 class="section-title reveal">WHAT I<br />BRING</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="skill-name">Operations Management</div>
+          <div class="skill-desc">End-to-end supply chain, order fulfillment, inventory control, and distribution process design. Scaled HRP operations from Santa Clara to Elk Grove.</div>
+          <div class="skill-tags">
+            <span class="tag">Supply Chain</span>
+            <span class="tag">Logistics</span>
+            <span class="tag">Inventory</span>
+            <span class="tag">WMS</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="skill-name">Data Analytics</div>
+          <div class="skill-desc">SAP data architecture, Tableau dashboards, and automated reporting pipelines. Built integrations that transformed manual decisioning into real-time business intelligence.</div>
+          <div class="skill-tags">
+            <span class="tag">Tableau</span>
+            <span class="tag">SAP</span>
+            <span class="tag">Enfold</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="skill-name">Software Development</div>
+          <div class="skill-desc">Custom tooling in FileMaker, Python automation scripts, and workflow integrations. Delivered production tools that reduced activation SLA from 1 week to 1 minute.</div>
+          <div class="skill-tags">
+            <span class="tag">FileMaker</span>
+            <span class="tag">Python</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Scripting</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div class="skill-name">Project Management</div>
+          <div class="skill-desc">Cross-functional stakeholder coordination, timeline management, and delivery across IS&T, Product Ops, Human Engineering, and BPR teams simultaneously.</div>
+          <div class="skill-tags">
+            <span class="tag">Cross-functional</span>
+            <span class="tag">Clarity</span>
+            <span class="tag">Roadmaps</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="skill-name">Hardware &amp; Test Engineering</div>
+          <div class="skill-desc">iPhone and Mac test station management, repair line operations, device activation flows, and sequential test strategy development for Mac Studio, Mac Mini, and iPhone lines.</div>
+          <div class="skill-tags">
+            <span class="tag">iOS</span>
+            <span class="tag">macOS</span>
+            <span class="tag">T&amp;R</span>
+            <span class="tag">FATP</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+          </div>
+          <div class="skill-name">Process Automation</div>
+          <div class="skill-desc">E2E workflow automation, sales order automation, asset tracking integrations, and AI-ready infrastructure design. Built systems that eliminated weeks of manual effort.</div>
+          <div class="skill-tags">
+            <span class="tag">WorkStore</span>
+            <span class="tag">Workflow</span>
+            <span class="tag">E2E</span>
+            <span class="tag">AI-ready</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-eyebrow reveal">Track Record</p>
+      <h2 class="section-title reveal">KEY<br />PROJECTS</h2>
+      <div class="exp-layout">
+        <div class="exp-sidebar reveal">
+          <div class="exp-company">APPLE<span>.</span></div>
+          <div class="exp-role">Hardware Reuse Program</div>
+          <div class="exp-role" style="margin-top:4px;">Operations · Analytics · Engineering</div>
+          <div class="exp-period">2018 – Present</div>
+          <div style="margin-top:32px; width:48px; height:1px; background:var(--accent);"></div>
+          <p style="margin-top:20px; font-size:0.85rem; color:var(--fg-dim); line-height:1.7;">Consistent "Exceeded Expectations" on Innovation across multiple review cycles. Recognized as the go-to SME across Hardware, Software, and Operations domains.</p>
+        </div>
+
+        <div class="exp-achievements">
+
+          <div class="achievement reveal">
+            <div class="achievement-year">FY2024 — Innovation: Exceeded Expectations</div>
+            <div class="achievement-title">IPHONE ACTIVATION AUTOMATION</div>
+            <div class="achievement-desc">Developed an automated iPhone activation solution with BPR and JMET teams, eliminating manual SLA bottlenecks. Deployed to the Elk Grove iOS line, enabling in-house activations without waiting on external teams.</div>
+            <span class="achievement-metric">1 Week → 1 Minute SLA</span>
+          </div>
+
+          <div class="achievement reveal reveal-delay-1">
+            <div class="achievement-year">FY2025 — Technical Expertise</div>
+            <div class="achievement-title">FILEMAKER WMS TOOL</div>
+            <div class="achievement-desc">Led development and implementation of a Warehouse Management System for the SCV Mead Warehouse — a 5-year initiative finally realized. Enables accurate material tracking, aging analysis, and supply chain optimization. Foundation built for future AI integration to analyze product consumption and balance supply chain decisions.</div>
+            <span class="achievement-metric">AI-Ready Infrastructure</span>
+          </div>
+
+          <div class="achievement reveal reveal-delay-2">
+            <div class="achievement-year">FY2022–2024 — Cross-Functional Lead</div>
+            <div class="achievement-title">SAP × TABLEAU × ENFOLD INTEGRATION</div>
+            <div class="achievement-desc">Built new SAP data tables enabling a live feed into Tableau for HRP business decisioning. Simultaneously automated Enfold asset management activities — collapsing a manual multi-team process into a single, auditable pipeline.</div>
+            <span class="achievement-metric">Multi-System E2E Automation</span>
+          </div>
+
+          <div class="achievement reveal reveal-delay-1">
+            <div class="achievement-year">FY2022 — Results & Teamwork</div>
+            <div class="achievement-title">APPLE WIRELESS CUTOVER</div>
+            <div class="achievement-desc">Led end-to-end migration of AOU ORT phone distribution from Apple Wireless to HRP. Owned all aspects: cross-functional relationship-building, WorkStore enhancements, new packaging design, and operational cutover. Delivered greater material utilization at reduced expense.</div>
+            <span class="achievement-metric">Material Cost Reduction</span>
+          </div>
+
+          <div class="achievement reveal reveal-delay-2">
+            <div class="achievement-year">FY2019 — Foundational Impact</div>
+            <div class="achievement-title">HRP COST AVOIDANCE PROGRAM</div>
+            <div class="achievement-desc">Propelled HRP to over $35M in cost avoidance over the life of the program. Led order fulfillment operations with a nimble, adaptive approach as business needs evolved — while simultaneously planning the Elk Grove distribution scale-up.</div>
+            <span class="achievement-metric">$35M+ Cost Avoidance</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <p class="section-eyebrow reveal">Peer Recognition</p>
+      <h2 class="section-title reveal">WHAT THEY<br />SAY</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <p class="testimonial-text">"Every time that our team has any questions or requests about HRP products or services, Austin is the go-to person. He makes outstanding contributions consistently to teamwork by always being willing to help, no matter the task."</p>
+          <div class="testimonial-source">— Apple Peer, FY22 Review</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <p class="testimonial-text">"Austin continues to be very creative consistently with multiple projects. The activation script he created for our iOS line means we don't have to wait a week or more — Elk Grove can do it themselves and save lots of time."</p>
+          <div class="testimonial-source">— Apple Peer, FY24 Review</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <p class="testimonial-text">"Austin has been very impactful in leading the team with his FileMaker WMS tool development. His creativity and fresh ideas have contributed significantly to the team's growth."</p>
+          <div class="testimonial-source">— Apple Partner, FY25 Review</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <p class="testimonial-text">"He was instrumental in HRP Sales Order Automation which shaves off several days of manual effort and brings in excellent employee experience."</p>
+          <div class="testimonial-source">— Apple Peer, FY22 Review</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <p class="testimonial-text">"Austin communicated proactively and worked openly with us to find a solution that met the needs of both teams."</p>
+          <div class="testimonial-source">— Apple Partner, FY23 Review</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <p class="testimonial-text">"Austin has been a great team player. He works closely with dev teams on issue addressing and design solutions. Most of the time, he leads and drives multiple teams to address production issues."</p>
+          <div class="testimonial-source">— Apple Peer, FY24 Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="contact-title reveal">LET'S<br /><span>CONNECT</span></h2>
+      <p class="contact-subtitle reveal">Open to new opportunities in operations, analytics, and engineering leadership.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:Austin.d.reed50@gmail.com" class="btn">Austin.d.reed50@gmail.com</a>
+        <a href="https://www.linkedin.com/in/austin-d-reed" target="_blank" class="btn btn-ghost">LinkedIn Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2026 Austin Reed</div>
+    <div class="footer-links">
+      <a href="#hero">Top</a>
+      <a href="mailto:Austin.d.reed50@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/austin-d-reed" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+</div><!-- /.site -->
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <div class="tweaks-title">
+    Tweaks
+    <button class="tweaks-close" id="tweaks-close">✕</button>
+  </div>
+  <div class="tweaks-row">
+    <span class="tweaks-label">Accent Color</span>
+    <div class="tweaks-options">
+      <div class="tweaks-swatch active" data-accent="oklch(62% 0.22 258)" style="background:oklch(62% 0.22 258);" title="Deep Blue"></div>
+      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 194)" style="background:oklch(74% 0.19 194);" title="Cyan"></div>
+      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 44)" style="background:oklch(74% 0.19 44);" title="Amber"></div>
+      <div class="tweaks-swatch" data-accent="oklch(74% 0.19 310)" style="background:oklch(74% 0.19 310);" title="Purple"></div>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <span class="tweaks-label">Background</span>
+    <div class="tweaks-options">
+      <button class="tweak-btn active" data-bg="#0b0b0d" data-bg2="#111115">Dark</button>
+      <button class="tweak-btn" data-bg="#0d0a08" data-bg2="#141008">Warm Dark</button>
+      <button class="tweak-btn" data-bg="#08080f" data-bg2="#10101a">Deep Navy</button>
+    </div>
+  </div>
+  <div class="tweaks-row">
+    <span class="tweaks-label">Particle Density</span>
+    <div class="tweaks-options">
+      <button class="tweak-btn" data-density="50">Sparse</button>
+      <button class="tweak-btn active" data-density="100">Default</button>
+      <button class="tweak-btn" data-density="180">Dense</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── PARTICLE FIELD ─────────────────────────────── */
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles, mouse = {x: -9999, y: -9999};
+  let particleCount = 100;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function accentRGB() {
+    // parse CSS --accent var into approximate rgb for canvas
+    const s = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    // fallback
+    return [0, 210, 190];
+  }
+
+  function initParticles() {
+    particles = [];
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r:  Math.random() * 1.5 + 0.5,
+        o:  Math.random() * 0.5 + 0.15
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    const [r, g, b] = [80, 120, 255];
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Mouse repulsion
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        const force = (120 - dist) / 120 * 0.5;
+        p.vx += (dx / dist) * force;
+        p.vy += (dy / dist) * force;
+      }
+
+      // Speed damping
+      p.vx *= 0.99;
+      p.vy *= 0.99;
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Wrap edges
+      if (p.x < 0) p.x = W;
+      if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H;
+      if (p.y > H) p.y = 0;
+
+      // Draw particle
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${r},${g},${b},${p.o})`;
+      ctx.fill();
+
+      // Connect nearby particles
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const ddx = p.x - q.x;
+        const ddy = p.y - q.y;
+        const d = Math.sqrt(ddx*ddx + ddy*ddy);
+        if (d < 130) {
+          const alpha = (1 - d/130) * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
         }
+      }
+    }
 
-        applyTweaks(TWEAK_DEFAULTS);
+    requestAnimationFrame(draw);
+  }
 
-        document.getElementById('tw-accent').addEventListener('input', e => {
-            root.style.setProperty('--red', e.target.value);
-            window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent: e.target.value}}, '*');
-        });
-        document.getElementById('tw-bg').addEventListener('input', e => {
-            root.style.setProperty('--cream', e.target.value);
-            window.parent.postMessage({type:'__edit_mode_set_keys', edits:{bgColor: e.target.value}}, '*');
-        });
-        document.getElementById('tw-outline').addEventListener('change', e => {
-            const last = document.querySelector('.hero-name .last');
-            if (last) {
-                last.style.color = e.target.checked ? 'transparent' : 'var(--ink)';
-                last.style.webkitTextStroke = e.target.checked ? '2px var(--ink)' : 'none';
-            }
-            window.parent.postMessage({type:'__edit_mode_set_keys', edits:{outlineName: e.target.checked}}, '*');
-        });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+  resize();
+  initParticles();
+  draw();
 
-        window.addEventListener('message', e => {
-            if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('open');
-            if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('open');
-        });
-        window.parent.postMessage({type:'__edit_mode_available'}, '*');
+  window._setParticleCount = function(n) {
+    particleCount = n;
+    initParticles();
+  };
+})();
 
-        // Observer for all animated elements
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+/* ── NAV SCROLL ──────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
 
-        document.querySelectorAll('.reveal, .reveal-left, .timeline-entry, .skill-card').forEach(el => observer.observe(el));
+/* ── SCROLL REVEAL ───────────────────────────────── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
 
-        // Sticky nav
-        const mainNav = document.getElementById('main-nav');
-        window.addEventListener('scroll', () => {
-            mainNav.classList.toggle('scrolled', window.scrollY > 60);
-        }, { passive: true });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // Parallax hero image
-        const parallaxImg = document.getElementById('parallax-img');
-        window.addEventListener('scroll', () => {
-            if (parallaxImg) parallaxImg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
-        }, { passive: true });
-    </script>
+/* ── TWEAKS ──────────────────────────────────────── */
+window.addEventListener('message', e => {
+  if (e.data.type === '__activate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.add('open');
+  }
+  if (e.data.type === '__deactivate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.remove('open');
+  }
+});
+window.parent.postMessage({type: '__edit_mode_available'}, '*');
 
-    <template id="__bundler_thumbnail" data-bg-color="#c7c7c6">
-        <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-            <rect width="1200" height="800" fill="#c7c7c6"/>
-            <rect x="60" y="200" width="480" height="14" rx="2" fill="#1A1512" opacity="0.85"/>
-            <rect x="60" y="240" width="320" height="14" rx="2" fill="#1A1512" opacity="0.85"/>
-            <rect x="60" y="295" width="50" height="3" fill="#0f188f"/>
-            <rect x="60" y="325" width="280" height="6" rx="1" fill="#1A1512" opacity="0.2"/>
-            <rect x="620" y="100" width="520" height="580" fill="#1A1512" opacity="0.07"/>
-        </svg>
-    </template>
+document.getElementById('tweaks-close').addEventListener('click', () => {
+  document.getElementById('tweaks-panel').classList.remove('open');
+  window.parent.postMessage({type: '__edit_mode_dismissed'}, '*');
+});
+
+// Accent swatches
+document.querySelectorAll('.tweaks-swatch').forEach(s => {
+  s.addEventListener('click', () => {
+    document.querySelectorAll('.tweaks-swatch').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+    document.documentElement.style.setProperty('--accent', s.dataset.accent);
+  });
+});
+
+// BG options
+document.querySelectorAll('[data-bg]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-bg]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.documentElement.style.setProperty('--bg', b.dataset.bg);
+    document.documentElement.style.setProperty('--bg2', b.dataset.bg2);
+  });
+});
+
+// Density options
+document.querySelectorAll('[data-density]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-density]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    window._setParticleCount(parseInt(b.dataset.density));
+  });
+});
+</script>
 </body>
 </html>
